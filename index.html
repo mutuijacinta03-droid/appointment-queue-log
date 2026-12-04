@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointment &amp; Queuing Log</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Appointment &amp; Queuing Log</h1>
+        <p id="statusBar" class="muted">Ready</p>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="exportBtn" class="btn">Export CSV</button>
+        <button type="button" id="clearDoneBtn" class="btn btn-ghost">Clear Completed</button>
+      </div>
+    </header>
+
+    <section class="metrics" aria-label="Queue metrics">
+      <div class="metric"><span>Total</span><strong id="mTotal">0</strong></div>
+      <div class="metric"><span>Waiting</span><strong id="mWaiting">0</strong></div>
+      <div class="metric"><span>Serving</span><strong id="mServing">0</strong></div>
+      <div class="metric"><span>Completed</span><strong id="mDone">0</strong></div>
+    </section>
+
+    <section class="workspace">
+      <form id="entryForm" class="panel">
+        <h2>Check-In / Book Slot</h2>
+
+        <label for="fullName">Name</label>
+        <input id="fullName" name="fullName" type="text" required placeholder="Full name" />
+
+        <label for="refCode">File / Appointment Ref</label>
+        <input id="refCode" name="refCode" type="text" placeholder="Optional reference" />
+
+        <label for="department">Department / Desk</label>
+        <select id="department" name="department">
+          <option value="RECORDS">Records &amp; Registration</option>
+          <option value="OUTPATIENT">Outpatient</option>
+          <option value="CLINIC">Specialty Clinic</option>
+        </select>
+
+        <label for="mode">Entry Type</label>
+        <select id="mode" name="mode">
+            <option value="Walk-in">Walk-in</option>
+          <option value="Appointment">Appointment</option>
+        </select>
+        <label for="apptDate">Appointment Date (if scheduled)</label>
+        <input id="apptDate" name="apptDate" type="date" />
+
+        <label for="scheduledAt">Appointment Time (if scheduled)</label>
+        <input id="scheduledAt" name="scheduledAt" type="time" />
+
+        <button type="submit" class="btn btn-primary full-width">Add to Queue</button>
+      </form>
+
+      <div class="panel">
+        <div class="list-header">
+          <h2>Queue Log</h2>
+          <div class="filters">
+            <select id="viewScope">
+  <option value="ALL">All Entries</option>
+  <option value="TODAY">Today's Queue</option>
+  <option value="UPCOMING">Upcoming Appointments</option>
+</select>
+            <input id="searchBox" type="search" placeholder="Search name or ticket..." />
+            <select id="deptFilter">
+              <option value="ALL">All Desks</option>
+              <option value="RECORDS">RECORDS</option>
+              <option value="OUTPATIENT">OUTPATIENT</option>
+              <option value="CLINIC">CLINIC</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Name</th>
+                <th>Desk</th>
+                <th>Type / Slot</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="queueRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
