@@ -70,6 +70,7 @@ form.addEventListener("submit", (e) => {
     apptDate,
     slot,
     status: isToday ? "Waiting" : "Scheduled",
+    waitSince: isToday ? Date.now() : null,
     createdAt: new Date().toISOString()
   };
 
@@ -87,6 +88,7 @@ function checkInAppointment(id) {
   target.apptDate = todayISO();
   if (!target.ticket) target.ticket = makeTicket(target.dept);
   target.status = "Waiting";
+  target.waitSince = Date.now();
   persist();
   render();
 }
