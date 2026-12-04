@@ -180,10 +180,15 @@ document.getElementById("clearDoneBtn").addEventListener("click", () => {
   render();
 });
 function getWaitMinutes(entry) {
-  if (!entry.waitSince || entry.status === "Completed") return null;
-  const diffMs = Date.now() - Number(entry.waitSince);
+  if (entry.status === "Completed" || entry.status === "Scheduled") return null;
+  const startRaw = entry.waitSince || entry.createdAt;
+  if (!startRaw) return null;
+  const startMs = typeof startRaw === "number" ? startRaw : Date.parse(startRaw);
+  if (Number.isNaN(startMs)) return null;
+  const diffMs = Date.now() - startMs;
   return Math.max(0, Math.floor(diffMs / 60000));
 }
+
 
 function renderWaitCell(entry) {
   const mins = getWaitMinutes(entry);
