@@ -188,3 +188,26 @@ th {
   color: var(--accent);
   font-weight: 600;
 }
+.wait-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--muted);
+}
+
+.wait-warn {
+  background: rgba(217, 119, 6, 0.14);
+  color: #b45309;
+}
+
+.wait-alert {
+  background: rgba(220, 38, 38, 0.14);
+  color: #b91c1c;
+}
+
+tr.row-delayed td {
+  background: rgba(220, 38, 38, 0.04);
+}

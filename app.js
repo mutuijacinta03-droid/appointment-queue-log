@@ -142,6 +142,7 @@ function render() {
 
   rowsEl.innerHTML = visible
     .map((i) => {
+
       const slotText = i.slot !== "-" ? ` @ ${i.slot}` : "";
       const dateLine = i.mode === "Appointment" ? `<div class="slot-tag">${i.apptDate}${slotText}</div>` : "";
 
@@ -153,17 +154,20 @@ function render() {
           i.status === "Waiting" ? "Call" : "Finish"
         }</button>`;
       }
+      const mins = getWaitMinutes(i);
+        const isDelayed = mins !== null && mins >= 30;
 
-      return `
-        <tr>
-          <td><strong>${i.ticket || "APPT"}</strong></td>
-          <td>${i.name} <span class="muted">(${i.ref})</span></td>
-          <td>${i.dept}</td>
-          <td>${i.mode}${dateLine}</td>
-          <td>${i.status}</td>
-          <td>${actionCell}</td>
-        </tr>
-      `;
+        return `
+          <tr class="${isDelayed ? "row-delayed" : ""}">
+            <td><strong>${i.ticket || "APPT"}</strong></td>
+            <td>${i.name} <span class="muted">(${i.ref})</span></td>
+            <td>${i.dept}</td>
+            <td>${i.mode}${dateLine}</td>
+            <td>${renderWaitCell(i)}</td>
+            <td>${i.status}</td>
+            <td>${actionCell}</td>
+          </tr>
+        `;
     })
     .join("");
 }
@@ -173,6 +177,23 @@ document.getElementById("clearDoneBtn").addEventListener("click", () => {
   persist();
   render();
 });
+function getWaitMinutes(entry) {
+  if (!entry.waitSince || entry.status === "Completed") return null;
+  const diffMs = Date.now() - Number(entry.waitSince);
+  return Math.max(0, Math.floor(diffMs / 60000));
+}
+
+function renderWaitCell(entry) {
+  const mins = getWaitMinutes(entry);
+  if (mins === null) return `<span class="wait-badge">—</span>`;
+
+  let extraClass = "";
+  if (mins >= 30) extraClass = " wait-alert";
+  else if (mins >= 15) extraClass = " wait-warn";
+
+  const label = mins === 0 ? "< 1m" : `${mins}m`;
+  return `<span class="wait-badge${extraClass}">${label}</span>`;
+}
 
 document.getElementById("exportBtn").addEventListener("click", () => {
   const header = ["Ticket", "Name", "Reference", "Department", "Type", "ApptDate", "Slot", "Status", "CreatedAt"];
